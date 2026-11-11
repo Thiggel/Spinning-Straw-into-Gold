@@ -1,0 +1,15 @@
+# Versions used for the paper. Training and evaluation can use separate
+# environments if vLLM and the training stack pull different torch builds.
+torch==2.9.0
+transformers==4.57.3
+accelerate>=1.12
+peft==0.17.1
+datasets>=3.0
+pyarrow>=17
+safetensors
+huggingface_hub
+vllm==0.11.2
+lm-eval[vllm]==0.4.11
+langdetect
+immutabledict
+nltk

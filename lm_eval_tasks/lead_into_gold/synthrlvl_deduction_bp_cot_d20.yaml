@@ -1,0 +1,32 @@
+tag:
+  - synthrlvl_deduction_graded
+  - synthrlvl_deduction_bp_cot
+task: synthrlvl_deduction_bp_cot_d20
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: @DATA_ROOT@/eval/graded_deduction/branchproof_nl_d20.jsonl
+test_split: test
+output_type: generate_until
+doc_to_text: !function utils.doc_to_text_deduction_bp_cot
+doc_to_target: "{{answer}}"
+process_results: !function utils.process_deduction_bp_cot
+generation_kwargs:
+  max_gen_toks: 2048
+  until: []
+  do_sample: false
+  temperature: 0.0
+repeats: 1
+num_fewshot: 0
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+  - metric: tag_found
+    aggregation: mean
+    higher_is_better: true
+  - metric: extracted_nonempty
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

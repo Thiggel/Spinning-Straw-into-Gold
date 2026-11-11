@@ -1,0 +1,35 @@
+tag:
+  - synthrlvl_deduction_graded
+  - synthrlvl_deduction_pw_cot
+task: synthrlvl_deduction_pw_cot_d3
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: @DATA_ROOT@/eval/graded_deduction/proofwriter_owa_d3.jsonl
+test_split: test
+output_type: generate_until
+doc_to_text: !function utils.doc_to_text_deduction_pw_cot
+doc_to_target: "{{answer}}"
+process_results: !function utils.process_deduction_pw_cot
+generation_kwargs:
+  max_gen_toks: 1024
+  until: []
+  do_sample: false
+  temperature: 0.0
+repeats: 1
+num_fewshot: 0
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+  - metric: extracted_nonempty
+    aggregation: mean
+    higher_is_better: true
+  - metric: tag_found
+    aggregation: mean
+    higher_is_better: true
+  - metric: response_words
+    aggregation: mean
+    higher_is_better: false
+metadata:
+  version: 1.0
