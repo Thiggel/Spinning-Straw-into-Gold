@@ -257,6 +257,10 @@ def doc_to_text_deduction_bp_cot(doc: dict) -> str:
 
 def process_deduction_bp_cot(doc: dict, results: list[str]) -> dict[str, float]:
     raw = str(results[0]) if results else ""
+    # The task has no stop strings, so a checkpoint whose eos is <|endoftext|>
+    # writes <|im_end|> as text and keeps generating. Score the first turn only.
+    for stop in ("<|im_end|>", "<|endoftext|>"):
+        raw = raw.split(stop, 1)[0]
     matches = _BP_COT_ANSWER_RE.findall(raw)
     if matches:
         pred_src = matches[-1].strip().split("\n")[0]

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild every training mixture and evaluation split used in the paper.
+# Rebuild the training mixtures of the main comparison and the content ablations,
+# and the evaluation splits.
 #
 # Usage: DATA_ROOT=data bash scripts/regenerate_data.sh [step ...]
 # Steps: dolci branchproof dose size depth mixed conditioned alone tulu

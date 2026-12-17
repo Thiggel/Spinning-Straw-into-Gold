@@ -1,6 +1,11 @@
-# Lead into Gold
+# Spinning Straw into Gold: Small Amounts of Synthetic Derivations Improve Reasoning in Instruction-Tuned Models
 
-Code for the paper "Lead into Gold". It generates multi-hop deduction problems
+Code for the paper "Spinning Straw into Gold: Small Amounts of Synthetic Derivations Improve Reasoning in Instruction-Tuned Models" (ICLR 2027).
+
+- Training mixtures: [SpinningStrawIntoGold-SFT-Mixtures](https://huggingface.co/datasets/flaitenberger/SpinningStrawIntoGold-SFT-Mixtures)
+- Datasets and fine-tuned checkpoints: [Hugging Face collection](https://huggingface.co/collections/flaitenberger/spinning-straw-into-gold-6b05f61d73d00487840ef9a6)
+
+The code generates multi-hop deduction problems
 with checked proofs (BranchProof), renders each proof either as a formal
 derivation or as English sentences, replaces a share of an instruction-tuning
 mixture with these derivations, fine-tunes a base model on the result and
@@ -49,8 +54,9 @@ unzip proofwriter-dataset-V2020.12.3.zip
 DATA_ROOT=data bash scripts/regenerate_data.sh
 ```
 
-This rebuilds every mixture used for fine-tuning and the local evaluation
-files, with the seeds of the paper. Single steps can be run by name, for
+This rebuilds the mixtures listed below and the local evaluation files, with
+the seeds of the paper. The main mixtures and the content ablations can also be
+downloaded from the [dataset on Hugging Face](https://huggingface.co/datasets/flaitenberger/SpinningStrawIntoGold-SFT-Mixtures). Single steps can be run by name, for
 example `bash scripts/regenerate_data.sh dolci branchproof dose`. The steps
 are
 
@@ -131,7 +137,10 @@ which expects run directories named `<mixture>_seed<N>` as above.
 
 ## Not included
 
-The midtraining experiment of the appendix was run with a separate pretraining
+`scripts/regenerate_data.sh` does not build the 30, 40 and 50 percent shares,
+the SmolTalk, OpenHermes-2.5 and FLD mixtures, or the mixtures that keep the
+code rows or add the derivations to the full baseline. The FLD mixture and the
+last two are in the Hugging Face dataset. The midtraining experiment of the appendix was run with a separate pretraining
 codebase, and the OLMo-3-7B crossover experiment with LoRA adapters on paired
 problems was run with separate scripts. Neither is part of this repository.
 The per-table aggregation of the sample logs into the LaTeX tables is also not
