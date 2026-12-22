@@ -1,7 +1,7 @@
 # Versions used for the paper. Training and evaluation can use separate
 # environments if vLLM and the training stack pull different torch builds.
 torch==2.9.0
-transformers==4.57.3
+transformers==5.25.0
 accelerate>=1.12
 peft==0.17.1
 datasets>=3.0
